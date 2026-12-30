@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f3f4f6;
+  --color-surface: #f8fafc;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #e5e7eb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #f1f2f4;
+  --color-surface-container-high: #e5e7eb;
+  --color-surface-container-highest: #d1d5db;
+  --color-surface-variant: #eef1f5;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #4b5563;
+
+  --color-primary: #dc2626;
+  --color-primary-container: #fee2e2;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7f1d1d;
+  --color-primary-fixed: #fecaca;
+  --color-primary-fixed-dim: #fca5a5;
+  --color-on-primary-fixed: #7f1d1d;
+  --color-on-primary-fixed-variant: #991b1b;
+
+  --color-secondary: #ef4444;
+  --color-secondary-container: #fff0f0;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #7f1d1d;
+  --color-secondary-fixed: #fecaca;
+  --color-secondary-fixed-dim: #fca5a5;
+  --color-on-secondary-fixed: #7f1d1d;
+  --color-on-secondary-fixed-variant: #991b1b;
+
+  --color-tertiary: #f87171;
+  --color-tertiary-container: #ffd3d3;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #7f1d1d;
+  --color-tertiary-fixed: #ffe0e0;
+  --color-tertiary-fixed-dim: #ffa1a1;
+  --color-on-tertiary-fixed: #7f1d1d;
+  --color-on-tertiary-fixed-variant: #991b1b;
+
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #7f1d1d;
+
+  --color-outline: #9ca3af;
+  --color-outline-variant: #e5e7eb;
+  --color-inverse-surface: #111827;
+  --color-inverse-on-surface: #ffffff;
+  --color-inverse-primary: #ef4444;
+  --color-surface-tint: #dc2626;
+
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+
+  --font-display: var(--font-inter);
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.375;
+    overscroll-behavior: none;
+  }
+
+  * {
+    border-color: var(--color-outline-variant);
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glow-red {
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+  }
+
+  .bg-clinical-grid {
+    background-image:
+      linear-gradient(to right, rgba(156, 163, 175, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(156, 163, 175, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  @keyframes ecg-dash {
+    0% {
+      stroke-dashoffset: 480;
+    }
+    60% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -480;
+    }
+  }
+
+  .ecg-path {
+    stroke-dasharray: 120 360;
+    animation: ecg-dash 3.2s linear infinite;
+  }
+
+  .font-label-sm {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .font-label-lg {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .font-label-md {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .font-headline-sm {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .font-headline-md {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .font-headline-lg {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .font-display-lg {
+    font-family: var(--font-sans);
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .font-body-sm {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .font-body-md {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .font-code-metric {
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
