@@ -12,6 +12,7 @@ export type Db = DatabaseSync;
 const g = globalThis as unknown as {
   __phcDb?: DatabaseSync;
   __phcInit?: Promise<void>;
+  __phcMock?: boolean;
 };
 
 function assertServer() {
@@ -36,27 +37,63 @@ export function databasePath(): string {
   return process.env.PHC_DSS_DB_PATH ?? join(process.cwd(), ".data", "phc-dss.sqlite");
 }
 
+/** True when the app is running from seeded in-memory mock data. */
+export function isMockDatabase(): boolean {
+  return Boolean(g.__phcMock);
+}
+
+function shouldUseMockDatabase(): boolean {
+  return (
+    process.env.PHC_DSS_MOCK === "1" ||
+    (process.env.VERCEL === "1" && !process.env.PHC_DSS_DB_PATH)
+  );
+}
+
+/** Switch this process to in-memory mock data (used by the no-DB demo login). */
+export function enableMockDatabase() {
+  assertServer();
+  g.__phcMock = true;
+  if (g.__phcDb) {
+    try {
+      g.__phcDb.close();
+    } catch {
+      // already closed
+    }
+    g.__phcDb = undefined;
+    g.__phcInit = undefined;
+  }
+}
+
 export function getDb(): DatabaseSync {
   assertServer();
 
   if (!g.__phcDb) {
+    if (g.__phcMock || shouldUseMockDatabase()) {
+      g.__phcDb = new DatabaseSync(":memory:");
+      g.__phcMock = true;
+      g.__phcDb.exec("PRAGMA foreign_keys = ON");
+      registerShutdown();
+      return g.__phcDb;
+    }
+
     const file = databasePath();
     try {
       mkdirSync(dirname(file), { recursive: true });
-      g.__phcDb = new DatabaseSync(file);
-    } catch (err) {
-      throw new Error(
-        `PHC DSS could not open its database at "${file}".\n` +
-          `The folder holding the app must be writable so patient records can be saved.\n` +
-          `Copy the whole phc-dss-portable folder somewhere writable, such as your Desktop.\n\n` +
-          `Underlying error: ${(err as Error).message}`,
-      );
+      const db = new DatabaseSync(file);
+      // WAL survives an unclean shutdown; foreign_keys restores the referential
+      // integrity the schema expects.
+      db.exec("PRAGMA journal_mode = WAL");
+      db.exec("PRAGMA foreign_keys = ON");
+      db.exec("PRAGMA busy_timeout = 5000");
+      g.__phcDb = db;
+      g.__phcMock = false;
+    } catch {
+      // Read-only or ephemeral filesystem (e.g. serverless hosting): fall back
+      // to a seeded in-memory database so the demo works without a DB file.
+      g.__phcDb = new DatabaseSync(":memory:");
+      g.__phcMock = true;
+      g.__phcDb.exec("PRAGMA foreign_keys = ON");
     }
-    // WAL survives an unclean shutdown; foreign_keys restores the referential
-    // integrity Postgres enforced for us.
-    g.__phcDb.exec("PRAGMA journal_mode = WAL");
-    g.__phcDb.exec("PRAGMA foreign_keys = ON");
-    g.__phcDb.exec("PRAGMA busy_timeout = 5000");
     registerShutdown();
   }
   return g.__phcDb;

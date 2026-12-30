@@ -116,6 +116,8 @@ export interface CreateConsultationInput {
 export const api = {
   login: (email: string, password: string) =>
     postJSON<{ user: import("@/types").User }>("/api/auth/login", { email, password }),
+  demoLogin: () =>
+    postJSON<{ user: import("@/types").User; mock: boolean }>("/api/auth/demo", {}),
   logout: () => postJSON<{ ok: boolean }>("/api/auth/logout", {}),
   surveys: () => getJSON<{ surveys: import("@/types").UsabilitySurvey[] }>("/api/usability-surveys"),
   submitSurvey: (data: {

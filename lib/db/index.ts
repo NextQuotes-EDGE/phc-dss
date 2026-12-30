@@ -1,4 +1,4 @@
-export { query, queryOne, execute, getDb, closeDb, ensureReady } from "./connection";
+export { query, queryOne, execute, getDb, closeDb, ensureReady, isMockDatabase, enableMockDatabase } from "./connection";
 export { seedDatabase, seedAppointments } from "./seed";
 export * from "./repositories/users";
 export * from "./repositories/facilities";

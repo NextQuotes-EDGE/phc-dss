@@ -5,7 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
   Check,
+  Database,
   Eye,
   EyeOff,
   Loader2,
@@ -70,6 +72,7 @@ export function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [quickLoading, setQuickLoading] = useState<string | null>(null);
+  const [mockLoading, setMockLoading] = useState(false);
 
   function completeLogin(user: User) {
     setSession(user);
@@ -118,6 +121,17 @@ export function LoginForm() {
       .catch(() => {
         setQuickLoading(null);
         setError("Could not verify credentials. Check the server connection.");
+      });
+  }
+
+  function handleMockSignIn() {
+    setError("");
+    setMockLoading(true);
+    api.demoLogin()
+      .then(({ user }) => completeLogin(user))
+      .catch(() => {
+        setMockLoading(false);
+        setError("Could not start mock-data mode. Check the server connection.");
       });
   }
 
@@ -215,6 +229,32 @@ export function LoginForm() {
         )}
         {loading ? "Signing in…" : "Sign in to PHC DSS"}
       </Button>
+
+      <button
+        type="button"
+        disabled={loading || quickLoading !== null || mockLoading}
+        onClick={handleMockSignIn}
+        className="flex w-full items-center justify-between gap-3 rounded-lg border border-primary/40 bg-primary-container/40 px-4 py-3 text-left transition-colors hover:bg-primary-container disabled:cursor-wait disabled:opacity-70"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+            {mockLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Database className="h-4 w-4" />
+            )}
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="font-body-md font-semibold text-on-surface">
+              Explore with mock data (no database)
+            </span>
+            <span className="font-label-sm text-on-surface-variant">
+              demo@phc.local · seeded sample data in memory
+            </span>
+          </span>
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
+      </button>
 
       <div>
         <div className="mb-2 flex items-center gap-2 font-label-sm uppercase tracking-wider text-on-surface-variant">

@@ -31,6 +31,7 @@ export const USERS: User[] = [
   { id: "usr-doctor2", email: "dr.imaobong@phc.local", fullName: "Dr. Imaobong Ekanem", role: "DOCTOR", facilityId: FACILITY.id, phone: "+234 803 456 7890", jobTitle: "Medical Officer", address: "22 Goldie Street, Calabar", createdAt: "2025-12-01T10:05:00.000Z", lastLoginAt: "2026-09-24T16:30:00.000Z", isActive: true },
   { id: "usr-doctor3", email: "dr.ofonime@phc.local", fullName: "Dr. Ofonime Okon", role: "DOCTOR", facilityId: FACILITY.id, phone: "+234 804 567 8901", jobTitle: "Senior Medical Officer", address: "3 Murtala Muhammed Way, Calabar", createdAt: "2026-01-15T09:30:00.000Z", lastLoginAt: "2026-09-23T12:05:00.000Z", isActive: true },
   { id: "usr-doctor4", email: "dr.ubong@phc.local", fullName: "Dr. Ubong Akpan", role: "DOCTOR", facilityId: FACILITY.id, phone: "+234 805 678 9012", jobTitle: "Resident Doctor", address: "41 Ndidem Usang Iso Road, Calabar", createdAt: "2026-02-10T14:00:00.000Z", lastLoginAt: "2026-09-25T07:55:00.000Z", isActive: true },
+  { id: "usr-demo", email: "demo@phc.local", fullName: "Demo Visitor", role: "DOCTOR", facilityId: FACILITY.id, jobTitle: "Mock Data Explorer", createdAt: "2026-12-30T00:00:00.000Z", isActive: true },
 ];
 
 const SY = {

@@ -3,10 +3,14 @@
 Primary Healthcare Decision Support System — a demo side project made by
 [NextQuotesEdge](https://nextquotesedge.vercel.app/).
 
+**Live demo:** [https://phc-dss.vercel.app/](https://phc-dss.vercel.app/) — try it
+with mock data and no database setup.
+
 A self-contained Next.js application that suggests differential diagnoses from a
 clinician-authored knowledge base using a deterministic weighted rule engine.
-No LLM, no external services, no internet requirement. Everything runs locally
-against a single SQLite file seeded with sample data.
+No LLM, no external services, no internet requirement. It runs locally against a
+single SQLite file seeded with sample data, or entirely in memory in mock-data
+mode.
 
 > **Demo only.** All patients, encounters, rules, and suggestions are sample
 > data. This is not a certified medical device and is **not for clinical use**.
@@ -62,16 +66,35 @@ evaluation cases, 4 survey responses, and 8 appointments.
 One-click demo accounts are available on `/login`; all seeded accounts use the
 password `demo-pass` (scrypt-hashed in the database):
 
-| Email | Role |
-|---|---|
-| `admin@phc.local` | ADMIN |
-| `dr.ekpenyong@phc.local` | DOCTOR |
-| `dr.imaobong@phc.local` | DOCTOR |
+| Email | Role | Notes |
+|---|---|---|
+| `demo@phc.local` | DOCTOR | Mock-data user — no database file needed |
+| `admin@phc.local` | ADMIN | Full admin access |
+| `dr.ekpenyong@phc.local` | DOCTOR | Clinical workflow |
+| `dr.imaobong@phc.local` | DOCTOR | Clinical workflow |
 
-The login screen offers one-click access for the seeded doctor and admin
-accounts. Password reset is local-only: `POST /api/auth/forgot-password`
-returns a `resetUrl` in the response because there is no email delivery in this
-offline demo.
+Password reset is local-only: `POST /api/auth/forgot-password` returns a
+`resetUrl` in the response because there is no email delivery in this offline
+demo.
+
+## Mock-data mode (no database required)
+
+Click **"Explore with mock data (no database)"** on the login screen to sign in
+as `demo@phc.local` via `POST /api/auth/demo`. This switches the server process
+to an in-memory SQLite database seeded with the same sample dataset — no
+database file, writable folder, or setup is needed, which is how
+[https://phc-dss.vercel.app/](https://phc-dss.vercel.app/) serves visitors.
+
+Mock mode also activates automatically when:
+
+- `PHC_DSS_MOCK=1` is set,
+- the app runs on Vercel without `PHC_DSS_DB_PATH`, or
+- the configured database file cannot be opened (for example, a read-only
+  filesystem).
+
+Data lives in process memory and **resets when the server restarts** (and on
+serverless hosting may differ between function instances). Use the local file
+database when you want changes to persist.
 
 ## Stack
 
