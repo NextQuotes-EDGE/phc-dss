@@ -204,3 +204,8 @@ Your working database is `.data/phc-dss.sqlite` in the project root. Set
 - `PROJECT_SUMMARY.md` — detailed technical summary of the implementation
 
 Made by [NextQuotesEdge](https://nextquotesedge.vercel.app/).
+
+
+## License
+
+Copyright (c) 2026 NEXTQUOTES EDGE LTD. All rights reserved. See [LICENSE](LICENSE).
